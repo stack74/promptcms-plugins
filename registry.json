@@ -1,0 +1,95 @@
+{
+  "$schema": "https://raw.githubusercontent.com/promptcss/plugin-registry/main/schema.json",
+  "version": "1.0.0",
+  "updated_at": "2026-03-23",
+  "plugins": [
+    {
+      "slug": "contact-form",
+      "name": "Contact Form",
+      "description": "Fügt ein Kontaktformular als Shortcode hinzu. Unterstützt E-Mail-Versand, Validierung und Spam-Schutz.",
+      "version": "1.0.0",
+      "author": "promptcss",
+      "icon": "envelope",
+      "category": "forms",
+      "shortcodes": [
+        {
+          "tag": "contact-form",
+          "description": "Rendert ein Kontaktformular mit Name, E-Mail, Nachricht.",
+          "attributes": {
+            "email": "Empfänger E-Mail-Adresse (optional, Standard aus Settings)",
+            "subject": "Betreff-Zeile (optional, Standard: 'Kontaktanfrage')",
+            "success_message": "Nachricht nach erfolgreichem Versand"
+          },
+          "example": "[contact-form email=\"info@example.com\" subject=\"Website Anfrage\"]"
+        }
+      ],
+      "download_url": "https://github.com/promptcss/promptcms-contact-form/releases/latest/download/plugin.zip",
+      "homepage": "https://github.com/promptcss/promptcms-contact-form",
+      "checksum_url": "https://github.com/promptcss/promptcms-contact-form/releases/latest/download/checksum.sha256",
+      "min_cms_version": "1.0.0",
+      "min_php_version": "8.3"
+    },
+    {
+      "slug": "google-maps",
+      "name": "Google Maps",
+      "description": "Bettet Google Maps Karten per Shortcode ein. Unterstützt Adressen, Koordinaten und Marker.",
+      "version": "1.0.0",
+      "author": "promptcss",
+      "icon": "map-pin",
+      "category": "media",
+      "shortcodes": [
+        {
+          "tag": "google-map",
+          "description": "Bettet eine Google Maps Karte ein.",
+          "attributes": {
+            "address": "Adresse die angezeigt werden soll",
+            "lat": "Breitengrad",
+            "lng": "Längengrad",
+            "zoom": "Zoom-Level (1-20, Standard: 14)",
+            "height": "Höhe der Karte (Standard: 400px)"
+          },
+          "example": "[google-map address=\"Berliner Str. 1, 10115 Berlin\" zoom=\"15\"]"
+        }
+      ],
+      "download_url": "https://github.com/promptcss/promptcms-google-maps/releases/latest/download/plugin.zip",
+      "homepage": "https://github.com/promptcss/promptcms-google-maps",
+      "checksum_url": "https://github.com/promptcss/promptcms-google-maps/releases/latest/download/checksum.sha256",
+      "min_cms_version": "1.0.0",
+      "min_php_version": "8.3"
+    },
+    {
+      "slug": "image-gallery",
+      "name": "Image Gallery",
+      "description": "Lightbox-fähige Bildergalerie als Shortcode. Bilder per URL oder aus dem CMS.",
+      "version": "1.0.0",
+      "author": "promptcss",
+      "icon": "photo",
+      "category": "media",
+      "shortcodes": [
+        {
+          "tag": "gallery",
+          "description": "Rendert eine Bildergalerie mit Lightbox.",
+          "attributes": {
+            "images": "Komma-getrennte Bild-URLs",
+            "columns": "Anzahl Spalten (Standard: 3)",
+            "gap": "Abstand zwischen Bildern (Standard: 4)"
+          },
+          "example": "[gallery images=\"/img/1.jpg,/img/2.jpg,/img/3.jpg\" columns=\"3\"]"
+        }
+      ],
+      "download_url": "https://github.com/promptcss/promptcms-image-gallery/releases/latest/download/plugin.zip",
+      "homepage": "https://github.com/promptcss/promptcms-image-gallery",
+      "checksum_url": "https://github.com/promptcss/promptcms-image-gallery/releases/latest/download/checksum.sha256",
+      "min_cms_version": "1.0.0",
+      "min_php_version": "8.3"
+    }
+  ],
+  "categories": [
+    {"slug": "forms", "name": "Formulare", "icon": "document-text"},
+    {"slug": "media", "name": "Medien", "icon": "photo"},
+    {"slug": "seo", "name": "SEO", "icon": "magnifying-glass"},
+    {"slug": "social", "name": "Social Media", "icon": "share"},
+    {"slug": "analytics", "name": "Analytics", "icon": "chart-bar"},
+    {"slug": "ecommerce", "name": "E-Commerce", "icon": "shopping-cart"}
+  ]
+}

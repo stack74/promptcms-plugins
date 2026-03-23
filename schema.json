@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PromptCMS Plugin Registry",
+  "type": "object",
+  "required": ["version", "plugins"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Schema version"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "name", "description", "version", "author", "shortcodes", "download_url"],
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9\\-]+$",
+            "description": "Unique plugin identifier"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+          },
+          "author": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string",
+            "description": "Heroicon name (without prefix)"
+          },
+          "category": {
+            "type": "string"
+          },
+          "shortcodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["tag", "description"],
+              "properties": {
+                "tag": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9\\-]+$"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "example": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "download_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "homepage": {
+            "type": "string",
+            "format": "uri"
+          },
+          "checksum_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "min_cms_version": {
+            "type": "string"
+          },
+          "min_php_version": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "name"],
+        "properties": {
+          "slug": {"type": "string"},
+          "name": {"type": "string"},
+          "icon": {"type": "string"}
+        }
+      }
+    }
+  }
+}
